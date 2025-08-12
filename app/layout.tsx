@@ -1,9 +1,18 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import "./globals.css"
 
 export const metadata: Metadata = {
   title: "Hoang Nguyen's Portfolio",
-  description: "Welcome",
+  description:
+    "Welcome to my portfolio! I'm a full-stack developer with a passion for programming.",
+  keywords:
+    "Hoang Nguyen, portfolio, full-stack developer, web developer, javascript, typescript, react, next.js, node.js",
+  authors: [{ name: "Hoang Nguyen", url: "https://hoang-resume.vercel.app" }],
+}
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1.0,
 }
 
 export default function RootLayout({
@@ -13,6 +22,29 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "Hoang Nguyen",
+              url: "https://hoang-resume.vercel.app",
+              jobTitle: "Full-Stack Developer",
+              knowsAbout: [
+                "web development",
+                "javascript",
+                "typescript",
+                "react",
+                "next.js",
+                "node.js",
+              ],
+              sameAs: ["https://github.com/hanumanman"],
+            }),
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   )

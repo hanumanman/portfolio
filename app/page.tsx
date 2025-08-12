@@ -25,7 +25,7 @@ export default function Portfolio() {
   useSmoothScroll()
 
   return (
-    <div className="min-h-screen text-white overflow-x-hidden relative">
+    <main className="min-h-screen text-white overflow-x-hidden relative">
       <ParallaxBackground />
       <ProgressBar />
       <Navigation />
@@ -37,6 +37,6 @@ export default function Portfolio() {
       <ContactSection />
 
       <Footer />
-    </div>
+    </main>
   )
 }
