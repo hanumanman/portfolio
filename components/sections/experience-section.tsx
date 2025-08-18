@@ -68,9 +68,9 @@ export function ExperienceSection() {
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <h4 className="font-semibold mb-3 text-slate-200">
+                    <h1 className="font-semibold mb-3 text-slate-200">
                       Key Responsibilities:
-                    </h4>
+                    </h1>
                     <ul className="space-y-2">
                       {project.responsibilities.map((responsibility, idx) => (
                         <li
