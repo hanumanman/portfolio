@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button"
 import { personalInfo } from "@/lib/data/portfolio-data"
 import { motion } from "framer-motion"
-import { Mail } from "lucide-react"
+import { Download, Mail } from "lucide-react"
 
 export function HeroSection() {
   return (
@@ -57,6 +57,18 @@ export function HeroSection() {
             >
               <Mail />
               <p className="text-[1rem]">Get In Touch</p>
+            </Button>
+
+            <Button
+              size="lg"
+              variant="ghost"
+              className="items-center transition-all duration-200 bg-clip-padding backdrop-filter backdrop-blur bg-opacity-10 border border-gray-100 bg-gray-500 text-white"
+              asChild
+            >
+              <a href={"/portfolio.pdf"} download>
+                <Download />
+                Download CV
+              </a>
             </Button>
           </motion.div>
         </motion.div>
