@@ -62,7 +62,7 @@ export function HeroSection() {
             <Button
               size="lg"
               variant="ghost"
-              className="items-center transition-all duration-200 bg-clip-padding backdrop-filter backdrop-blur bg-opacity-10 border border-gray-100 bg-gray-500 text-white"
+              className="bg-gradient-primary items-center hover:brightness-110 transition-all duration-200 shadow-lg shadow-orange-500/25"
               asChild
             >
               <a href={"/portfolio.pdf"} download>
