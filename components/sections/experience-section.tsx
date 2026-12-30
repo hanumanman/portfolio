@@ -9,10 +9,12 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { projects } from "@/lib/data/portfolio-data"
-import { motion } from "framer-motion"
+import { motion, useReducedMotion } from "framer-motion"
 import { Calendar, MapPin, Users } from "lucide-react"
 
 export function ExperienceSection() {
+  const prefersReducedMotion = useReducedMotion()
+
   return (
     <section id="experience" className="py-20 relative">
       {/* Section background overlay */}
@@ -30,11 +32,11 @@ export function ExperienceSection() {
           <div className="max-w-4xl mx-auto mb-12">
             <Card className="bg-slate-900/50 border-slate-700 backdrop-blur-sm shadow-xl shadow-orange-500/10">
               <CardHeader>
-                <CardTitle className="text-2xl text-orange-400">
+                <CardTitle as="h3" className="text-2xl text-orange-400">
                   Sotatek
                 </CardTitle>
                 <CardDescription className="text-slate-400 flex items-center gap-2">
-                  <Calendar className="h-4 w-4" />
+                  <Calendar className="h-4 w-4" aria-hidden="true" />
                   2021 - 2025
                 </CardDescription>
               </CardHeader>
@@ -44,33 +46,39 @@ export function ExperienceSection() {
             {projects.map((project, index) => (
               <motion.div
                 key={project.title}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={
+                  prefersReducedMotion
+                    ? false
+                    : { opacity: 0, x: index % 2 === 0 ? -50 : 50 }
+                }
+                whileInView={
+                  prefersReducedMotion ? undefined : { opacity: 1, x: 0 }
+                }
                 transition={{ delay: index * 0.05, duration: 0.4 }}
                 viewport={{ once: true }}
               >
                 <Card className="bg-slate-900/50 border-slate-700 backdrop-blur-sm hover:bg-slate-800/50 transition-colors shadow-xl shadow-orange-500/5">
                   <CardHeader>
-                    <CardTitle className="text-xl text-orange-400">
+                    <CardTitle as="h3" className="text-xl text-orange-400">
                       {project.title}
                     </CardTitle>
                     <CardDescription className="text-slate-400">
                       <div className="flex flex-wrap gap-4 mt-2">
                         <span className="flex items-center gap-1">
-                          <MapPin className="h-4 w-4" />
+                          <MapPin className="h-4 w-4" aria-hidden="true" />
                           {project.client}
                         </span>
                         <span className="flex items-center gap-1">
-                          <Users className="h-4 w-4" />
+                          <Users className="h-4 w-4" aria-hidden="true" />
                           Team size: {project.teamSize}
                         </span>
                       </div>
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <h1 className="font-semibold mb-3 text-slate-200">
+                    <h4 className="font-semibold mb-3 text-slate-200">
                       Key Responsibilities:
-                    </h1>
+                    </h4>
                     <ul className="space-y-2">
                       {project.responsibilities.map((responsibility, idx) => (
                         <li

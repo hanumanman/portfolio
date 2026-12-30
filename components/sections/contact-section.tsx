@@ -26,7 +26,7 @@ export function ContactSection() {
                 whileHover={{ scale: 1.05 }}
                 className="flex items-center gap-2 text-orange-400 hover:text-orange-300 transition-colors"
               >
-                <Mail className="h-5 w-5" />
+                <Mail className="h-5 w-5" aria-hidden="true" />
                 {personalInfo.email}
               </motion.a>
               <motion.a
@@ -34,7 +34,7 @@ export function ContactSection() {
                 whileHover={{ scale: 1.05 }}
                 className="flex items-center gap-2 text-amber-400 hover:text-amber-300 transition-colors"
               >
-                <Phone className="h-5 w-5" />
+                <Phone className="h-5 w-5" aria-hidden="true" />
                 {personalInfo.phone}
               </motion.a>
               <motion.a
@@ -44,7 +44,7 @@ export function ContactSection() {
                 whileHover={{ scale: 1.05 }}
                 className="flex items-center gap-2 text-yellow-400 hover:text-yellow-300 transition-colors"
               >
-                <Github className="h-5 w-5" />
+                <Github className="h-5 w-5" aria-hidden="true" />
                 {personalInfo.github}
               </motion.a>
             </div>

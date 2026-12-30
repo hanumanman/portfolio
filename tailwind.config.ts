@@ -93,7 +93,13 @@ const config: Config = {
   },
   plugins: [
     require("tailwindcss-animate"),
-    function ({ addUtilities }) {
+    function ({
+      addUtilities,
+    }: {
+      addUtilities: (
+        utilities: Record<string, Record<string, Record<string, string>>>
+      ) => void
+    }) {
       addUtilities({
         ".text-gradient": {
           "@apply text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-400":

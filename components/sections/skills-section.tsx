@@ -3,7 +3,7 @@
 import { AnimatedSection } from "@/components/shared/animated-section"
 import { SkillBadge } from "@/components/shared/skill-badge"
 import { skills } from "@/lib/data/portfolio-data"
-import { motion } from "framer-motion"
+import { motion, useReducedMotion } from "framer-motion"
 import { Code, Database, Globe, Monitor, Users, Wrench } from "lucide-react"
 
 const categoryIcons = {
@@ -25,6 +25,8 @@ const categoryColors = {
 }
 
 export function SkillsSection() {
+  const prefersReducedMotion = useReducedMotion()
+
   return (
     <section id="skills" className="py-20 relative">
       {/* Section background overlay */}
@@ -44,14 +46,19 @@ export function SkillsSection() {
               return (
                 <motion.div
                   key={category}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 30 }}
+                  whileInView={
+                    prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
+                  }
                   transition={{ delay: categoryIndex * 0.1, duration: 0.4 }}
                   viewport={{ once: true }}
                   className="mb-12"
                 >
                   <div className="flex items-center gap-3 mb-6">
-                    <IconComponent className={`h-6 w-6 ${colorClass}`} />
+                    <IconComponent
+                      className={`h-6 w-6 ${colorClass}`}
+                      aria-hidden="true"
+                    />
                     <h3 className="text-2xl font-semibold capitalize text-slate-200">
                       {category.replace(/([A-Z])/g, " $1").trim()}
                     </h3>

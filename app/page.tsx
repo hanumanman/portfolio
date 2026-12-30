@@ -1,5 +1,3 @@
-"use client"
-
 // Layout Components
 import { Footer, Navigation, ProgressBar } from "@/components/layout"
 
@@ -14,29 +12,35 @@ import {
 } from "@/components/sections"
 
 // Shared Components
-
-// Hooks
-import { useSmoothScroll } from "@/lib/hooks/use-smooth-scroll"
-
 import { ParallaxBackground } from "@/components/shared"
 
 export default function Portfolio() {
-  // Initialize smooth scrolling behavior
-  useSmoothScroll()
-
   return (
-    <main className="min-h-screen text-white overflow-x-hidden relative">
+    <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:px-4 focus:py-2 focus:rounded focus:bg-slate-900 focus:text-white focus:underline"
+      >
+        Skip to main content
+      </a>
       <ParallaxBackground />
       <ProgressBar />
-      <Navigation />
-      <HeroSection />
-      <AboutSection />
-      <SkillsSection />
-      <EducationSection />
-      <ExperienceSection />
-      <ContactSection />
-
+      <header>
+        <Navigation />
+      </header>
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="min-h-screen text-white overflow-x-hidden relative"
+      >
+        <HeroSection />
+        <AboutSection />
+        <SkillsSection />
+        <EducationSection />
+        <ExperienceSection />
+        <ContactSection />
+      </main>
       <Footer />
-    </main>
+    </>
   )
 }

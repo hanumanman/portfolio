@@ -1,8 +1,14 @@
 "use client"
 
-import { motion, useScroll, useTransform } from "framer-motion"
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion"
 
 export function ParallaxBackground() {
+  const prefersReducedMotion = useReducedMotion()
   const { scrollYProgress } = useScroll()
 
   // Transform scroll progress to control the overlay opacity
@@ -25,7 +31,7 @@ export function ParallaxBackground() {
 
       {/* Animated overlay that gradually covers the background */}
       <motion.div
-        style={{ opacity: overlayOpacity }}
+        style={{ opacity: prefersReducedMotion ? 0.5 : overlayOpacity }}
         className="fixed inset-0 -z-20 bg-gradient-to-br from-slate-950/90 via-slate-900/85 to-slate-800/90"
       />
     </>

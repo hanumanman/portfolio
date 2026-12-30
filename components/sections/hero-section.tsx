@@ -2,17 +2,19 @@
 
 import { Button } from "@/components/ui/button"
 import { personalInfo } from "@/lib/data/portfolio-data"
-import { motion } from "framer-motion"
+import { motion, useReducedMotion } from "framer-motion"
 import { Download, Mail } from "lucide-react"
 
 export function HeroSection() {
+  const prefersReducedMotion = useReducedMotion()
+
   return (
     <section className="min-h-screen flex items-center justify-center relative pt-20">
       {/* Subtle overlay for text readability while keeping background visible */}
       <div className="absolute inset-0 bg-slate-950/40" />
       <div className="container mx-auto px-6 text-center relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
@@ -28,7 +30,7 @@ export function HeroSection() {
             {personalInfo.name}
           </motion.h1>
           <motion.p
-            initial={{ opacity: 0 }}
+            initial={prefersReducedMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2, duration: 0.5 }}
             className="text-xl md:text-2xl text-slate-200 mb-8 drop-shadow-xl font-medium"
@@ -41,7 +43,7 @@ export function HeroSection() {
             {personalInfo.title}
           </motion.p>
           <motion.div
-            initial={{ opacity: 0 }}
+            initial={prefersReducedMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4, duration: 0.5 }}
             className="flex flex-col sm:flex-row gap-4 justify-center items-center"
@@ -55,8 +57,8 @@ export function HeroSection() {
                   ?.scrollIntoView({ behavior: "smooth" })
               }
             >
-              <Mail />
-              <p className="text-[1rem]">Get In Touch</p>
+              <Mail aria-hidden="true" />
+              <span className="text-[1rem]">Get In Touch</span>
             </Button>
 
             <Button
@@ -66,7 +68,7 @@ export function HeroSection() {
               asChild
             >
               <a href={"/portfolio.pdf"} download>
-                <Download />
+                <Download aria-hidden="true" />
                 Download CV
               </a>
             </Button>
@@ -75,8 +77,12 @@ export function HeroSection() {
       </div>
 
       <motion.div
-        animate={{ y: [0, -10, 0] }}
-        transition={{ duration: 1.5, repeat: Number.POSITIVE_INFINITY }}
+        animate={prefersReducedMotion ? undefined : { y: [0, -10, 0] }}
+        transition={
+          prefersReducedMotion
+            ? undefined
+            : { duration: 1.5, repeat: Number.POSITIVE_INFINITY }
+        }
         className="absolute bottom-8"
       >
         <div className="w-6 h-10 border-2 border-slate-400 rounded-full flex justify-center">

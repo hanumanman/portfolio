@@ -1,6 +1,10 @@
 "use client"
 
-import { motion, useInView } from "framer-motion"
+import {
+  motion,
+  useInView,
+  useReducedMotion,
+} from "framer-motion"
 import type React from "react"
 import { useRef } from "react"
 
@@ -14,7 +18,12 @@ export function AnimatedSection({
   className = "",
 }: AnimatedSectionProps) {
   const ref = useRef(null)
+  const prefersReducedMotion = useReducedMotion()
   const isInView = useInView(ref, { once: true, margin: "-100px" })
+
+  if (prefersReducedMotion) {
+    return <div className={className}>{children}</div>
+  }
 
   return (
     <motion.div
