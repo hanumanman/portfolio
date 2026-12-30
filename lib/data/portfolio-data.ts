@@ -11,7 +11,7 @@ export const skills = {
     "Elysia",
   ],
   database: ["SQL", "SQLite", "PostgreSQL", "MongoDB"],
-  tools: ["Git", "Docker", "Confluence", "Jira", "Figma"],
+  tools: ["Git", "Docker", "AWS", "Confluence", "Jira", "Figma"],
   system: ["Linux", "Windows"],
   methodology: ["Agile"],
 }
